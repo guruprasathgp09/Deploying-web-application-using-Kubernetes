@@ -1,6 +1,15 @@
 # Oraculum (Akinator) — AWS EKS, Docker & Kubernetes DevOps Project
 
-**Oraculum** (*"The Astral Mind-Reader"*) is a full-stack AI guessing game built with **React (Nginx)**, **Spring Boot (Java 21)**, and **MySQL 8.0**, containerized with **Docker** and deployed on **AWS Elastic Kubernetes Service (EKS)** using simple, beginner-friendly Kubernetes manifests.
+**Oraculum** (*"The Astral Mind-Reader"*) is a full-stack AI guessing game built with **React (Nginx)**, **Spring Boot (Java 21)**, and **MySQL 8.0**, containerized with **Docker** and deployed on **Kubernetes** (verified on **Minikube**, with ready-to-run **AWS EKS** & **ECR** manifests).
+
+- **GitHub Repository:** `https://github.com/guruprasathgp09/end-to-end-deployment`
+
+### Quick Clone
+
+```powershell
+git clone https://github.com/guruprasathgp09/end-to-end-deployment.git
+cd end-to-end-deployment
+```
 
 ---
 
@@ -199,14 +208,21 @@ To tear down the Minikube cluster afterward:
 
 ---
 
-## Screenshots Checklist (For GitHub Portfolio)
+## Deployment Screenshots
 
-Create a `docs/screenshots/` folder and add screenshots of:
+### 1. Docker Containers & Images (`docker ps` / `docker images`)
+![Docker Containers and Images](docs/screenshots/docker-containers.png)
 
-1. `docker-containers.png` — Docker Desktop showing `oraculum-frontend`, `oraculum-backend`, and `oraculum-mysql` running
-2. `aws-ecr-repos.png` — AWS Console ECR repositories with pushed images (or Docker Hub repositories)
-3. `eks-cluster.png` — AWS EKS Console showing `oraculum-eks-cluster` `Active`
-4. `kubectl-pods-svc.png` — Terminal output of `kubectl get pods,svc -n oraculum`
-5. `app-live.png` — Live Oraculum web UI (already captured at [docs/screenshots/app-live.png](docs/screenshots/app-live.png))
+### 2. Kubernetes Dashboard (`oraculum` Namespace)
+![Kubernetes Dashboard](docs/screenshots/k8s-dashboard.png)
 
+### 3. Kubernetes Cluster & Resources (`kubectl get all -n oraculum`)
+![kubectl Output](docs/screenshots/kubectl-pods-svc.png)
+
+### 4. Live Oraculum Web Application
 ![Oraculum Live UI](docs/screenshots/app-live.png)
+
+### 5. AWS ECR & EKS Screenshots *(Pending Unrestricted AWS Account)*
+The AWS EKS configuration ([eks-cluster.yaml](eks-cluster.yaml)), Kubernetes manifests ([k8s/](k8s/)), and automated scripts ([scripts/deploy-eks.ps1](scripts/deploy-eks.ps1), [scripts/cleanup-eks.ps1](scripts/cleanup-eks.ps1)) are ready in this repository. Once deployed with an unrestricted AWS account, add:
+- `docs/screenshots/aws-ecr-repos.png` — AWS ECR repositories (`oraculum-backend`, `oraculum-frontend`)
+- `docs/screenshots/eks-cluster.png` — AWS EKS console showing `oraculum-eks-cluster` (`Active`)
