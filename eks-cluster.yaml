@@ -1,0 +1,15 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+
+metadata:
+  name: oraculum-eks-cluster
+  region: ap-south-1
+  version: "1.30"
+
+managedNodeGroups:
+  - name: oraculum-nodes
+    instanceType: t3.medium
+    desiredCapacity: 2
+    minSize: 1
+    maxSize: 3
+    volumeSize: 20
